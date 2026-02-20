@@ -1,0 +1,11 @@
+from concurrent.futures import ProcessPoolExecutor
+
+def square(n):
+    return n*n
+
+numbers = [1,2,3,4,5]
+
+with ProcessPoolExecutor() as executor:
+    results = executor.map(square, numbers)
+
+print(list(results))
